@@ -2,6 +2,6 @@
 
 from .entry import PipenDiagram
 
-__version__ = "1.1.2"
+__version__ = "1.1.3"
 
 PipenDiagram.__version__ = __version__
