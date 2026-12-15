@@ -5,8 +5,6 @@ from typing import TYPE_CHECKING, Iterable, Tuple, Type
 from pipen import plugin
 from pipen.utils import get_logger
 
-from .diagram import Diagram
-
 logger = get_logger("diagram", "debug")
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -57,6 +55,8 @@ class PipenDiagram:
         """Print some configuration items of the process"""
         loglevel = pipen.config.plugin_opts.get("diagram_loglevel", "info")
         logger.setLevel(loglevel.upper())
+
+        from .diagram import Diagram
 
         logger.debug(
             "Building diagram and saving to `%s/diagram.svg`", pipen.outdir
