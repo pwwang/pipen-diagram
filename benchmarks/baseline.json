@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "repo": "pipen-diagram",
+ "dist_name": "pipen-diagram",
+ "relation": "optional:diagram",
+ "pinned_version": "<2,>=1.1",
+ "installed_version": "1.1.2",
+ "installed_version_inventory": "1.1.3",
+ "generated_at": "2026-12-15T14:08:02.650540-07:00",
+ "git": {
+  "default_branch": "master",
+  "base_ref": "origin/master",
+  "base_sha": "5cc808f04e9ad70a1c3b56ba1939bfb911d14af6",
+  "working_branch": "opt/aggressive-optimization",
+  "task": "t_322e8182",
+  "harness_commit": "d038f1518e4c6f0aab1d7fc2c98bd847fd8eb732",
+  "no_library_source_changes": true
+ },
+ "environment": {
+  "wsl": {
+   "wsl_distro": "Ubuntu-24.04",
+   "wsl_kernel": "6.18.40.1-microsoft-standard-WSL2",
+   "host_cpu_model": "13th Gen Intel(R) Core(TM) i9-13900",
+   "cpu_count": 32,
+   "memory_gb": 23.5,
+   "uv_version": "uv 0.11.6 (x86_64-unknown-linux-gnu)",
+   "system_python": "Python 3.12.16",
+   "load_average_at_build": [
+    0.94,
+    2.7,
+    6.21
+   ],
+   "machine_note": "shared dev box; other unrelated agent workloads (langgraph/smart-cyto) were running during measurements - every timing is a median of >=5 samples"
+  },
+  "repo_venv": {
+   "version_info": "3.14.4",
+   "include_system_site_packages": "false",
+   "uv": "0.11.6"
+  },
+  "python_version": "3.14.4",
+  "python_executable": "/home/pwwang/github/pipen-diagram/.venv/bin/python"
+ },
+ "test_suite": {
+  "documented": "CI build.yml: uv sync --all-groups --all-extras --upgrade; uv run pytest tests/ (--upgrade omitted: keeps the lock-pinned env reproducible)",
+  "sync_command": "uv sync --all-groups --all-extras",
+  "prep_command": null,
+  "test_command": "uv run pytest tests/",
+  "reproduce": "cd ~/github/pipen-diagram && uv sync --all-groups --all-extras && uv run pytest tests/ --junitxml=<out>/junit.xml",
+  "status": "completed",
+  "counts": {
+   "tests": 8,
+   "passed": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  },
+  "wall_seconds": 10.154,
+  "exit_code": 0,
+  "junit_xml": "/home/pwwang/github/.opt-run/raw/tests/pipen-diagram/junit.xml",
+  "failures": [],
+  "skipped_tests": [],
+  "skip_reason": null,
+  "notes": [
+   "1 failure(s) observed in the first (loaded-machine) pass did not reproduce in the idle rerun; recorded as flaky pre-existing failures, not fixed here",
+   "wall_seconds is from the second (idle, sequential) pass; the first pass ran while benchmark probes were also executing and is kept as wall_seconds_pass1_concurrent_load"
+  ],
+  "flaky_failures_observed_first_pass": [
+   {
+    "nodeid": "tests.test_diagram::test_custom_theme",
+    "kind": "failure",
+    "message": "pipen_custom_theme = <pipen.pipen.Pipen object at 0x7014fce62cf0>\n\n    @pytest.mark.forked\n    def test_custom_theme(pipen_custom_theme):\n        p1 = Proc.from_proc(NormalProc, input_data=[1])\n    \n>       pipen_custom_theme.set_starts(p1).run()\n\ntests/test_diagram.py:137: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n.venv/lib/python3.14/site-packages/pipen/pipen.py:233: in run\n    return asyncio.run(self.async_run(profile))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../.local/share/uv/python/cpython-3.14.4-linux-x86_64-gnu/lib/python3.14/asyncio/r",
+    "detail_tail": " lst.st_mode\n                if stat.S_ISLNK(mode):\n                    if not os.path.exists(outdir_s):\n                        os.unlink(outdir_s)\n                        os.makedirs(outdir_s, exist_ok=True)\n                    elif not os.path.isdir(outdir_s):  # pragma: no cover\n                        os.makedirs(outdir_s, exist_ok=True)\n                elif not stat.S_ISDIR(mode):  # pragma: no cover\n                    os.makedirs(outdir_s, exist_ok=True)\n    \n            if self.outdir != metaout:\n                metaout_s = str(metaout_p)\n                need_link = True\n                try:\n                    mlst = os.lstat(metaout_s)\n                except OSError:\n                    pass\n                else:\n                    mmode = mlst.st_mode\n                    if stat.S_ISLNK(mmode):\n                        if os.readlink(metaout_s) == outdir_s:\n                            need_link = False\n                        else:\n                            os.unlink(metaout_s)\n                    elif stat.S_ISDIR(mmode):\n                        shutil.rmtree(metaout_s)\n                    else:\n                        os.unlink(metaout_s)\n    \n                if need_link:\n>                   os.symlink(outdir_s, metaout_s)\nE                   FileExistsError: [Errno 17] File exists: '/tmp/pytest-of-pwwang/pytest-180/popen-gw4/test_custom_theme0/pipen_1/p1' -> '.pipen/pipeline_1/p1/0/output'\n\n.venv/lib/python3.14/site-packages/pipen/job.py:313: FileExistsError"
+   }
+  ],
+  "wall_seconds_pass1_concurrent_load": 55.03
+ },
+ "import_time": {
+  "command": "python -c \"import pipen_diagram\"",
+  "runs": 5,
+  "import_seconds": {
+   "median": 0.092321,
+   "min": 0.090329,
+   "max": 1.293532,
+   "runs": [
+    1.293532,
+    0.100094,
+    0.092119,
+    0.092321,
+    0.090329
+   ]
+  },
+  "startup_seconds": {
+   "median": 0.007338,
+   "min": 0.007045,
+   "max": 0.007655,
+   "runs": [
+    0.00732,
+    0.007558,
+    0.007655,
+    0.007045,
+    0.007338
+   ]
+  },
+  "import_delta_median_seconds": 0.084983,
+  "python": "/home/pwwang/github/pipen-diagram/.venv/bin/python",
+  "note": "fresh interpreter per sample; startup_seconds = `python -c pass` baseline; median of --runs=5"
+ },
+ "cache_probe": {
+  "kind": "import_only",
+  "description": "import only (plugin)",
+  "measurement": null,
+  "note": "first_call = first evaluation on the input; repeat_call = median of 9 subsequent evaluations in the same process on the same input; first_over_repeat_ratio is the headroom a perfect memo cache would recover. The first call can include one-time lazy imports/initialization performed inside the callable (e.g. pipen-filters' slugify imports python-slugify on first use; pipen-args' Parser caches the parsed namespace after the first parse), so the ratio is an upper bound on steady-state re-computation cost."
+ },
+ "existing_benchmarks": {
+  "found": false,
+  "checked": [
+   "benchmarks/ or bench/ or asv config in repo root",
+   "tests/** for pytest-benchmark fixtures"
+  ],
+  "files": [],
+  "benchmark_test_files": [],
+  "note": "none: no benchmark suite / pytest-benchmark tests exist in repo at base commit"
+ },
+ "immunopipe_chain": null,
+ "harness_files": [
+  "benchmarks/opt_baseline.py",
+  "benchmarks/baseline.json"
+ ],
+ "measurement_protocol": {
+  "test_suite_wall_seconds": "wall clock of the documented test command measured on a second, idle, sequential pass (timeout 1800s; junitxml report parsed for counts)",
+  "import_time": "fresh interpreter `python -c 'import <module>'` vs `python -c pass`, interleaved, median of 5; import_delta = median(import) - median(startup)",
+  "cache_probe": "code in benchmarks/opt_baseline.py: warm setup excluded, first call vs median of 9 repeated calls on identical input in one process",
+  "machine": "WSL Ubuntu-24.04 on Windows 11 host, see environment.wsl"
+ },
+ "raw": {
+  "tests": "/home/pwwang/github/.opt-run/raw/tests/pipen-diagram",
+  "probe": "/home/pwwang/github/.opt-run/raw/probes/pipen-diagram.json"
+ }
+}
