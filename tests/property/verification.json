@@ -1,0 +1,49 @@
+{
+ "repo": "pipen-diagram",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.42,
+  "tail": "....                                                                     [100%]\n============================= slowest 5 durations ==============================\n1.01s call     tests/property/test_fixes_properties.py::test_cloud_save_writes_rendered_artifacts_to_sibling_paths\n0.03s call     tests/property/test_fixes_properties.py::test_node_tooltips_use_desc_or_docstring_summary\n0.02s call     tests/property/test_fixes_properties.py::test_diagram_name_is_whitespace_normalized\n\n(2 durations < 0.005s hidden.  Use -vv to show these durations.)\n4 passed in 1.18s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_cloud_save_writes_rendered_artifacts_to_sibling_paths",
+   "pre_fix_commit": "9f02db71df5088dfc958746086e0dbef1bef8525",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.6,
+   "tail": "    from .entry import PipenDiagram\npipen_diagram/entry.py:8: in <module>\n    from .diagram import Diagram\npipen_diagram/diagram.py:19: in <module>\n    from yunpath import CloudPath\nE   ModuleNotFoundError: No module named 'yunpath'\n=========================== short test summary info ============================\nERROR tests/property/test_fixes_properties.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_node_tooltips_use_desc_or_docstring_summary",
+   "pre_fix_commit": "210ac5990b9a3700ff1243957c96b8a76d6d6ba8",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.0,
+   "tail": "E       desc=None,\nE       doc='Docstring summary.\\n\\nMore detail.',\nE       role='start',\nE       in_group=True,\nE       theme='default',\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_fixes_properties.py::test_node_tooltips_use_desc_or_docstring_summary\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.75s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_builtin_themes_define_consistent_role_shapes",
+   "pre_fix_commit": "77f17623c6d6a42da8896f47f8398a0597e9c36b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.4,
+   "tail": "E     'fancy_dark'\nE     'fancy'\nE   Failing test case: test_builtin_themes_define_consistent_role_shapes(\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-728/test_builtin_themes_define_con0'),\nE       theme_name='dark',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_fixes_properties.py::test_builtin_themes_define_consistent_role_shapes\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.18s",
+   "attempts": 1
+  },
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_diagram_name_is_whitespace_normalized",
+   "pre_fix_commit": "77f17623c6d6a42da8896f47f8398a0597e9c36b",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "E     +   MyPipeline \t\nE     ? ++          ++\nE   Failing explicit example: test_diagram_name_is_whitespace_normalized(\nE       tmp_path=PosixPath('/tmp/pytest-of-pwwang/pytest-729/test_diagram_name_is_whitespac0'),\nE       name='  MyPipeline \\t',\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_fixes_properties.py::test_diagram_name_is_whitespace_normalized\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.66s",
+   "attempts": 1
+  }
+ ],
+ "errors": []
+}

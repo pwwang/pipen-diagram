@@ -1,0 +1,93 @@
+{
+ "repo": "pipen-diagram",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_cloud_save_writes_rendered_artifacts_to_sibling_paths",
+   "invariant": "Saving a Diagram to a cloud output prefix writes DOT (when savedot) and rendered SVG artifacts to sibling paths named via with_name(outprefix.name + suffix), never into a joinpath subdirectory.",
+   "primary_fix": "ce250543c762dc5acb20ee1a252bf85c6d847134",
+   "fix_commits": [
+    "9f02db71df5088dfc958746086e0dbef1bef8525",
+    "ce250543c762dc5acb20ee1a252bf85c6d847134"
+   ],
+   "pre_fix_commit": "9f02db71df5088dfc958746086e0dbef1bef8525",
+   "demonstrated": "confirmed: ERRORED at pre-fix 9f02db71df"
+  },
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_node_tooltips_use_desc_or_docstring_summary",
+   "invariant": "Every node tooltip in the built DOT equals its explicit desc if set, otherwise the summary derived from its docstring, otherwise the empty string, consistently across normal, start and end roles and process groups.",
+   "primary_fix": "0f3e9323809bf184436f009b154facb05eb33992",
+   "fix_commits": [
+    "0f3e9323809bf184436f009b154facb05eb33992"
+   ],
+   "pre_fix_commit": "210ac5990b9a3700ff1243957c96b8a76d6d6ba8",
+   "demonstrated": "confirmed: FAILED at pre-fix 210ac5990b"
+  },
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_builtin_themes_define_consistent_role_shapes",
+   "invariant": "All built-in themes (default, dark, fancy, fancy_dark) exist with the full theme schema and render start nodes with shape diamond and end nodes with shape rectangle.",
+   "primary_fix": "210ac5990b9a3700ff1243957c96b8a76d6d6ba8",
+   "fix_commits": [
+    "210ac5990b9a3700ff1243957c96b8a76d6d6ba8"
+   ],
+   "pre_fix_commit": "77f17623c6d6a42da8896f47f8398a0597e9c36b",
+   "demonstrated": "confirmed: FAILED at pre-fix 77f17623c6"
+  },
+  {
+   "nodeid": "tests/property/test_fixes_properties.py::test_diagram_name_is_whitespace_normalized",
+   "invariant": "Diagram strips leading and trailing whitespace from its name consistently in both graph identity and label so Diagram(name) and Diagram(name.strip()) produce identical graphs.",
+   "primary_fix": "210ac5990b9a3700ff1243957c96b8a76d6d6ba8",
+   "fix_commits": [
+    "210ac5990b9a3700ff1243957c96b8a76d6d6ba8"
+   ],
+   "pre_fix_commit": "77f17623c6d6a42da8896f47f8398a0597e9c36b",
+   "demonstrated": "confirmed: FAILED at pre-fix 77f17623c6"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "ce250543c762dc5acb20ee1a252bf85c6d847134",
+   "date": "2025-03-04",
+   "subject": "fix: update path handling for rendered SVG and DOT files in Diagram class",
+   "module": "pipen_diagram/diagram.py",
+   "kind": "code",
+   "test": "tests/property/test_fixes_properties.py::test_cloud_save_writes_rendered_artifacts_to_sibling_paths",
+   "reason": null
+  },
+  {
+   "sha": "9f02db71df5088dfc958746086e0dbef1bef8525",
+   "date": "2025-03-04",
+   "subject": "fix: correct cloud path handling for SVG output in Diagram class",
+   "module": "pipen_diagram/diagram.py",
+   "kind": "code",
+   "test": "tests/property/test_fixes_properties.py::test_cloud_save_writes_rendered_artifacts_to_sibling_paths",
+   "reason": null
+  },
+  {
+   "sha": "0f3e9323809bf184436f009b154facb05eb33992",
+   "date": "2023-08-07",
+   "subject": "\ud83d\udc1b Fix tooltip of nodes",
+   "module": "pipen_diagram/diagram.py",
+   "kind": "code",
+   "test": "tests/property/test_fixes_properties.py::test_node_tooltips_use_desc_or_docstring_summary",
+   "reason": null
+  },
+  {
+   "sha": "210ac5990b9a3700ff1243957c96b8a76d6d6ba8",
+   "date": "2023-08-07",
+   "subject": "\u2728 Fix end node to be sqaure and add fancy theme",
+   "module": "pipen_diagram/diagram.py",
+   "kind": "code",
+   "test": "tests/property/test_fixes_properties.py::test_builtin_themes_define_consistent_role_shapes",
+   "reason": null
+  },
+  {
+   "sha": "1a6271e4d045b9fbb338f4a0af16c9631df21d66",
+   "date": "2023-04-15",
+   "subject": "\u2705 Fix tests",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only - test updates and pyproject test dependency config; no library runtime change"
+  }
+ ]
+}
